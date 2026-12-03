@@ -18,7 +18,7 @@ export default defineConfig({
       disable: Boolean(nativePlatform),
       registerType: "prompt",
       injectRegister: false,
-      includeAssets: ["icon.svg"],
+      includeAssets: ["poker-chip-logo.svg"],
       manifest: {
         name: "poker.pot",
         short_name: "poker.pot",

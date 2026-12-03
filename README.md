@@ -158,6 +158,8 @@ with `LIVE_SERVER_PORT`.
 - `bun run theme` — regenerate `src/client/styles/tokens.css` from the palette
   in `src/client/theme.ts`. The file is committed and never hand-edited.
 - `bun run icons` — rasterize `public/poker-chip-logo.svg` into `public/icons/`.
+- `bun run icons:android` — add the monochrome layer to the generated Android
+  adaptive icon after `tauri android init`.
 - `bun run version:set <x.y.z>` — rewrite the version in `package.json` and
   `src-tauri/Cargo.toml` (and the local lockfile if one exists) before tagging a
   release.

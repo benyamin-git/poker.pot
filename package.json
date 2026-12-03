@@ -10,6 +10,7 @@
     "start": "bun src/server/index.ts",
     "screenshots": "bun run build && bun scripts/screenshots.ts",
     "icons": "bun scripts/icons.ts",
+    "icons:android": "node scripts/patch-android-icons.mjs",
     "tauri": "tauri",
     "android:init": "tauri android init --ci",
     "android:apk": "tauri android build --apk --ci",
