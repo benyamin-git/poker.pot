@@ -29,6 +29,6 @@ if (!apk) {
 
 const releaseDir = path.join(root, "release");
 await rm(releaseDir, { recursive: true, force: true });
-const target = path.join(releaseDir, `poker.pot-v${version}-android-universal.apk`);
+const target = path.join(releaseDir, `poker.pot-${version}-android-universal.apk`);
 await cp(apk, target);
 console.log(`collected ${apk} -> ${target}`);

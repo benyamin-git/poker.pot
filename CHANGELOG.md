@@ -5,19 +5,6 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.1] - 2026-12-03
-
-### Changed
-
-- App icon replaced with the two-sign pcon mark: white pa and ka glyphs on a black rounded tile, across the PWA, desktop, iOS and Android launcher assets.
-- Android adaptive icons now include a monochrome layer, so Android 13+ themed icons match the other pcon apps.
-- Standard PWA icons are transparent; maskable and Apple touch icons keep the black tile.
-- Release APKs are named with the tag version, for example `poker.pot-v0.2.1-android-universal.apk`.
-
-### Fixed
-
-- The favicon points at `poker-chip-logo.svg`, and the service worker precaches it.
-
 ## [0.2.0] - 2026-11-19
 
 ### Added
