@@ -12,7 +12,7 @@ dealing cards or ranking hands.
 
 | Platform | Download |
 | --- | --- |
-| Android | [poker.pot-0.2.0-android-universal.apk](https://github.com/benyamin-git/poker.pot/releases/download/v0.2.0/poker.pot-0.2.0-android-universal.apk) |
+| Android | [poker.pot-v0.2.1-android-universal.apk](https://github.com/benyamin-git/poker.pot/releases/download/v0.2.1/poker.pot-v0.2.1-android-universal.apk) |
 
 The APK is a signed universal build for sideloading; there is no store listing.
 Older versions and prereleases are on the
@@ -38,12 +38,12 @@ The captures use demo data in Dark; the theme strip shows the same live match
 in Light / Dark / OLED. The screenshot script and its transient port are
 documented in [AGENTS.md](AGENTS.md).
 
-## What's new in v0.2.0
+## What's new in v0.2.1
 
-- **Simple mode** — new matches can skip betting rounds and record only the
-  final money that changed hands.
-- **Multiple winners** — split a simple result between any number of winners;
-  the app checks that the winnings equal the losers' total.
+- **New look** — the full house palette and compact density, with JetBrains
+  Mono for Latin and Vazirmatn for Persian.
+- **Clearer themes** — refreshed Light, Dark and OLED surfaces, grouped settings
+  panels and higher-contrast folded-player states.
 
 See the [changelog](CHANGELOG.md) for details.
 

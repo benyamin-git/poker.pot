@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-05
+
+### Changed
+
+- Full house design pass: fixed neutral surfaces, six accent choices and semantic tokens across Light, Dark and OLED.
+- Typography now uses self-hosted JetBrains Mono for Latin and Vazirmatn for Persian, with tabular numerals for amounts.
+- Compact house density: 48px phone and 40px desktop controls, 48/64px headers, grouped settings panels and feed cards for matches.
+- Refreshed app icons, PWA theme colors and documentation screenshots for the new palette.
+- Release APKs are named with the tag version, for example `poker.pot-v0.2.1-android-universal.apk`.
+
+### Fixed
+
+- Folded players keep readable text contrast instead of being dimmed.
+- Keyboard focus rings, control labels and non-color status cues are consistent in every theme.
+
 ## [0.2.0] - 2026-11-19
 
 ### Added
