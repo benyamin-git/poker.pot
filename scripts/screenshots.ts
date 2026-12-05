@@ -226,6 +226,9 @@ async function shot(
 ): Promise<void> {
   await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
   await page.getByText(readyText, { exact: false }).first().waitFor({ timeout: 15_000 });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   if (theme !== "dark") {
     throw new Error(`expected the dark theme for ${name}, got ${String(theme)}`);
@@ -271,6 +274,9 @@ async function captureThemeStrip(browser: Browser, route: string, data: SeedData
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
     await page.getByText("Choose winners", { exact: false }).first().waitFor({ timeout: 15_000 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const actual = await page.evaluate(() => document.documentElement.dataset.theme);
     if (actual !== entry.theme) {
       throw new Error(`expected ${entry.theme} for ${entry.name}, got ${String(actual)}`);
@@ -340,7 +346,8 @@ async function main(): Promise<void> {
       false,
     );
     await shot(page, "history", `/#/sessions/${fridayId}/matches/${doneMatchId}`, "Won by", true);
-    await shot(page, "settings", "/#/settings", "Export backup", true);
+    await page.setViewportSize({ width: phone.viewport.width, height: 1540 });
+    await shot(page, "settings", "/#/settings", "Export backup", false);
 
     await context.close();
 

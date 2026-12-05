@@ -2,7 +2,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 
-const BACKGROUND = "#1c1b1f";
+const BACKGROUND = "#141318";
 
 interface Target {
   file: string;

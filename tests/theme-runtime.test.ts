@@ -84,7 +84,7 @@ describe("readAppearance", () => {
 describe("themeColorFor", () => {
   it("maps each theme to its system color", () => {
     expect(themeColorFor("light")).toBe("#fffbfe");
-    expect(themeColorFor("dark")).toBe("#1c1b1f");
+    expect(themeColorFor("dark")).toBe("#141318");
     expect(themeColorFor("oled")).toBe("#000000");
   });
 });

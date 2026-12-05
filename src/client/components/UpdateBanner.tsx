@@ -12,7 +12,7 @@ export function UpdateBanner() {
   return (
     <output className="update-banner">
       <span className="update-banner__text">New version available.</span>
-      <Button size="sm" variant="primary" onClick={() => void updateServiceWorker(true)}>
+      <Button size="sm" variant="ghost" onClick={() => void updateServiceWorker(true)}>
         Reload
       </Button>
       <Button

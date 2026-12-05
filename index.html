@@ -12,7 +12,7 @@
       (() => {
         const themes = ["light", "dark", "oled"];
         const accents = ["blue", "teal", "green", "orange", "rose", "violet"];
-        const colors = { light: "#fffbfe", dark: "#1c1b1f", oled: "#000000" };
+        const colors = { light: "#fffbfe", dark: "#141318", oled: "#000000" };
         let theme = null;
         let accent = null;
         try {
@@ -43,6 +43,20 @@
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/JetBrainsMono-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/Vazirmatn-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon-180.png" />
     <title>poker.pot</title>

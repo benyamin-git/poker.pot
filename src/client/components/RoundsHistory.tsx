@@ -34,7 +34,7 @@ export function RoundsHistory({
 }) {
   if (derived.rounds.length === 0) {
     return (
-      <Card layer={1}>
+      <Card>
         <p className="muted">No betting rounds recorded yet.</p>
       </Card>
     );
@@ -43,7 +43,7 @@ export function RoundsHistory({
   return (
     <>
       {derived.rounds.map((round) => (
-        <Card key={round.index} layer={1}>
+        <Card key={round.index}>
           <div className="row">
             <span className="label">{roundLabel(round.index)}</span>
             <div className="spacer" />

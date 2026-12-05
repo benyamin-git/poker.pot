@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { type Command, deriveMatch, sessionBalances } from "../../domain";
 import { RosterSheet } from "../components/RosterSheet";
 import { ConfirmDialog, TypedConfirmDialog } from "../components/dialogs";
-import { Button, Card, Center, Pill, Screen, StatRow, TopBar } from "../components/ui";
+import { Button, Card, Center, Panel, Pill, Screen, StatRow, TopBar } from "../components/ui";
 import { playerName } from "../format";
 import { useConfig } from "../state/config";
 import { useSession } from "../state/useSession";
@@ -63,10 +63,9 @@ export function SessionScreen() {
         <div className="screen__body">
           {error ? <p className="negative">{error}</p> : null}
 
-          <Card>
-            <div className="row">
-              <span className="label">Standings</span>
-              <div className="spacer" />
+          <Panel
+            label="Standings"
+            action={
               <Button
                 size="sm"
                 variant="ghost"
@@ -75,8 +74,9 @@ export function SessionScreen() {
               >
                 Edit players
               </Button>
-            </div>
-            <div className="stack">
+            }
+          >
+            <div className="panel__rows">
               {roster.map((player) => (
                 <StatRow
                   key={player.id}
@@ -87,58 +87,62 @@ export function SessionScreen() {
                 />
               ))}
             </div>
-          </Card>
+          </Panel>
 
-          {matches.length === 0 ? (
-            <Card layer={1}>
-              <p className="muted">No matches yet. Start one below.</p>
-            </Card>
-          ) : (
-            matches.map((match) => {
-              let pot = 0;
-              let line = "In progress";
-              try {
-                const derived = config ? deriveMatch(match, config) : null;
-                pot = derived?.pot ?? 0;
-                if (derived && match.status === "done") {
-                  line = match.participants
-                    .map((p) => {
-                      const net = (derived.payouts[p.id] ?? 0) - (derived.contributions[p.id] ?? 0);
-                      return `${p.name} ${net > 0 ? "+" : ""}${net}`;
-                    })
-                    .join(" · ");
-                } else if (derived) {
-                  line =
-                    match.mode === "simple"
-                      ? "In progress · enter result"
-                      : `In progress · pot ${pot}`;
+          <div className="feed">
+            {matches.length === 0 ? (
+              <Card>
+                <p className="muted">No matches yet. Start one below.</p>
+              </Card>
+            ) : (
+              matches.map((match) => {
+                let pot = 0;
+                let line = "In progress";
+                try {
+                  const derived = config ? deriveMatch(match, config) : null;
+                  pot = derived?.pot ?? 0;
+                  if (derived && match.status === "done") {
+                    line = match.participants
+                      .map((p) => {
+                        const net =
+                          (derived.payouts[p.id] ?? 0) - (derived.contributions[p.id] ?? 0);
+                        return `${p.name} ${net > 0 ? "+" : ""}${net}`;
+                      })
+                      .join(" · ");
+                  } else if (derived) {
+                    line =
+                      match.mode === "simple"
+                        ? "In progress · enter result"
+                        : `In progress · pot ${pot}`;
+                  }
+                } catch {
+                  line = "Unreadable match";
                 }
-              } catch {
-                line = "Unreadable match";
-              }
-              return (
-                <Card
-                  key={match.id}
-                  tappable
-                  onClick={() => navigate(`/sessions/${session.id}/matches/${match.id}`)}
-                >
-                  <div className="row">
-                    <span className="title">{match.participants.length}-player match</span>
-                    <div className="spacer" />
-                    <Pill status={match.status === "done" ? "ended" : "active"}>
-                      {match.status === "done" ? "finished" : "live"}
-                    </Pill>
-                  </div>
-                  <p className="history-card__line">{line}</p>
-                  {match.status === "done" && match.winners.length > 0 ? (
-                    <p className="muted">
-                      Won by {match.winners.map((id) => playerName(id, session, config)).join(", ")}
-                    </p>
-                  ) : null}
-                </Card>
-              );
-            })
-          )}
+                return (
+                  <Card
+                    key={match.id}
+                    tappable
+                    onClick={() => navigate(`/sessions/${session.id}/matches/${match.id}`)}
+                  >
+                    <div className="row">
+                      <span className="title">{match.participants.length}-player match</span>
+                      <div className="spacer" />
+                      <Pill status={match.status === "done" ? "ended" : "active"}>
+                        {match.status === "done" ? "finished" : "live"}
+                      </Pill>
+                    </div>
+                    <p className="history-card__line">{line}</p>
+                    {match.status === "done" && match.winners.length > 0 ? (
+                      <p className="muted">
+                        Won by{" "}
+                        {match.winners.map((id) => playerName(id, session, config)).join(", ")}
+                      </p>
+                    ) : null}
+                  </Card>
+                );
+              })
+            )}
+          </div>
         </div>
 
         <div className="stack">
@@ -164,7 +168,7 @@ export function SessionScreen() {
               End session
             </Button>
           </div>
-          <Button variant="ghost" block disabled={busy} onClick={() => setDialog("remove")}>
+          <Button variant="danger-ghost" block disabled={busy} onClick={() => setDialog("remove")}>
             Remove session
           </Button>
         </div>

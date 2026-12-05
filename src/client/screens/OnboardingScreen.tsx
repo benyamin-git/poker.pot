@@ -59,7 +59,7 @@ export function OnboardingScreen({
         {step === "welcome" ? (
           <Card>
             <span className="label">Welcome to poker.pot</span>
-            <p className="muted">
+            <p className="muted prose">
               The whole ledger lives on this device — no account, no server. Works at the table
               wherever you are.
             </p>
@@ -107,7 +107,7 @@ export function OnboardingScreen({
               {draft.players.length} {draft.players.length === 1 ? "player" : "players"} · min raise{" "}
               {draft.minRaise} · max bet {draft.maxBet}
             </p>
-            <p className="muted">
+            <p className="muted prose">
               Start a session when the table is set. Export a backup from Settings whenever you
               like.
             </p>

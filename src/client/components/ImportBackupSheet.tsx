@@ -115,7 +115,7 @@ export function ImportBackupSheet({
                 {conflicts.map((conflict) => {
                   const choice = choices.get(conflict.local.id);
                   return (
-                    <Card key={conflict.local.id} layer={1}>
+                    <Card key={conflict.local.id} layer={3}>
                       <p className="muted">
                         {sideLabel(
                           conflict.local.name,
@@ -154,7 +154,7 @@ export function ImportBackupSheet({
           </>
         )
       ) : (
-        <p className="muted">
+        <p className="muted prose">
           This deletes everything currently on this device and restores the backup instead.
         </p>
       )}

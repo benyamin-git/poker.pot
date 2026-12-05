@@ -37,7 +37,7 @@ export function RosterSheet({
 
   return (
     <Sheet title="Session players" onClose={onClose}>
-      <p className="muted">
+      <p className="muted prose">
         Add or remove anyone from the config. This affects future matches; each match keeps its own
         roster.
       </p>

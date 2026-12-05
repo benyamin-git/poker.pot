@@ -6,7 +6,7 @@ import { PlayersEditor, RulesEditor } from "../components/ConfigEditors";
 import { FileImportButton } from "../components/FileImportButton";
 import { ImportBackupSheet } from "../components/ImportBackupSheet";
 import { IconCheck } from "../components/icons";
-import { Button, Card, Screen, TopBar } from "../components/ui";
+import { Button, Panel, Screen, TopBar } from "../components/ui";
 import { useConfig } from "../state/config";
 import { store } from "../storage";
 import { ACCENTS, type Accent, THEMES, type Theme, useAppearance } from "../theme";
@@ -25,9 +25,8 @@ const ACCENT_LABELS: Record<Accent, string> = {
 export function AppearanceSettings() {
   const [appearance, setAppearance] = useAppearance();
   return (
-    <Card>
-      <span className="label">Appearance</span>
-      <div className="stack">
+    <Panel label="Appearance">
+      <div className="panel__body">
         <fieldset className="segmented">
           <legend className="visually-hidden">Theme</legend>
           {THEMES.map((theme) => (
@@ -65,7 +64,7 @@ export function AppearanceSettings() {
           ))}
         </fieldset>
       </div>
-    </Card>
+    </Panel>
   );
 }
 
@@ -186,10 +185,9 @@ export function SettingsScreen() {
 
         <AppearanceSettings />
 
-        <Card>
-          <span className="label">Data</span>
-          <div className="stack">
-            <p className="muted">
+        <Panel label="Data">
+          <div className="panel__body">
+            <p className="muted prose">
               Everything lives on this device. Export a backup before switching phones or clearing
               browser data.
             </p>
@@ -207,7 +205,7 @@ export function SettingsScreen() {
             {dataMessage ? <p className="positive">{dataMessage}</p> : null}
             {dataError ? <p className="negative">{dataError}</p> : null}
           </div>
-        </Card>
+        </Panel>
 
         {error ? <p className="negative">{error}</p> : null}
         {saved ? <p className="positive">Saved.</p> : null}

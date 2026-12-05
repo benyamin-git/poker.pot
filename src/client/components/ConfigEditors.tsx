@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { AppConfig, ConfigPlayer } from "../../domain";
 import { newId } from "../id";
-import { Button, Card } from "./ui";
+import { Button, Panel } from "./ui";
 
 export function PlayersEditor({
   value,
@@ -25,40 +25,45 @@ export function PlayersEditor({
   };
 
   return (
-    <Card>
-      <span className="label">Players</span>
-      <div className="stack">
+    <Panel label="Players">
+      <div className="panel__rows">
         {value.players.map((player) => (
-          <div className="row" key={player.id}>
+          <div className="panel__row" key={player.id}>
             <span className="stat-row__name">{player.name}</span>
             <div className="spacer" />
-            <Button size="sm" variant="ghost" onClick={() => removePlayer(player.id)}>
+            <Button size="sm" variant="danger-ghost" onClick={() => removePlayer(player.id)}>
               Remove
             </Button>
           </div>
         ))}
         {value.players.length === 0 ? (
-          <p className="muted">No players yet. Add the people you play with.</p>
+          <p className="panel__note">No players yet. Add the people you play with.</p>
         ) : null}
       </div>
-      <div className="row">
-        <input
-          className="text-input"
-          value={newName}
-          placeholder="Player name"
-          onChange={(event) => setNewName(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") addPlayer();
-          }}
-        />
-        <Button variant="tonal" onClick={addPlayer} disabled={!newName.trim()}>
-          Add
-        </Button>
+      <div className="panel__body">
+        <label className="label" htmlFor="newPlayer">
+          Add a player
+        </label>
+        <div className="row">
+          <input
+            id="newPlayer"
+            className="text-input"
+            value={newName}
+            placeholder="Player name"
+            onChange={(event) => setNewName(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") addPlayer();
+            }}
+          />
+          <Button variant="tonal" onClick={addPlayer} disabled={!newName.trim()}>
+            Add
+          </Button>
+        </div>
       </div>
-      <p className="muted">
+      <p className="panel__note">
         Removing a player only affects future matches — past history keeps their name.
       </p>
-    </Card>
+    </Panel>
   );
 }
 
@@ -74,64 +79,61 @@ export function RulesEditor({
   };
 
   return (
-    <Card>
-      <span className="label">Rules</span>
-      <div className="stack">
-        <label className="row" htmlFor="minRaise">
-          <span className="stat-row__name">Minimum raise</span>
-          <div className="spacer" />
-          <input
-            id="minRaise"
-            className="text-input"
-            style={{ maxWidth: 120 }}
-            type="number"
-            inputMode="numeric"
-            min={1}
-            value={value.minRaise}
-            onChange={(event) => update({ minRaise: Math.max(1, Number(event.target.value) || 1) })}
-          />
-        </label>
-        <label className="row" htmlFor="maxBet">
-          <span className="stat-row__name">Max bet (all-in)</span>
-          <div className="spacer" />
-          <input
-            id="maxBet"
-            className="text-input"
-            style={{ maxWidth: 120 }}
-            type="number"
-            inputMode="numeric"
-            min={1}
-            value={value.maxBet}
-            onChange={(event) => update({ maxBet: Math.max(1, Number(event.target.value) || 1) })}
-          />
-        </label>
-        <label className="row" htmlFor="currency">
-          <span className="stat-row__name">Chip label (optional)</span>
-          <div className="spacer" />
-          <input
-            id="currency"
-            className="text-input"
-            style={{ maxWidth: 120 }}
-            value={value.currencyLabel ?? ""}
-            placeholder="chips"
-            onChange={(event) => update({ currencyLabel: event.target.value })}
-          />
-        </label>
-        <label className="row" htmlFor="simpleMode">
-          <span className="stat-row__name">Simple mode</span>
-          <div className="spacer" />
-          <input
-            id="simpleMode"
-            type="checkbox"
-            checked={value.simpleMode ?? false}
-            onChange={(event) => update({ simpleMode: event.target.checked })}
-          />
-        </label>
-        <p className="muted">
-          New matches record only what each loser paid and what each winner won, with no betting
-          rounds.
-        </p>
-      </div>
-    </Card>
+    <Panel label="Rules">
+      <label className="panel__row" htmlFor="minRaise">
+        <span className="stat-row__name">Minimum raise</span>
+        <div className="spacer" />
+        <input
+          id="minRaise"
+          className="text-input"
+          style={{ maxWidth: 120 }}
+          type="number"
+          inputMode="numeric"
+          min={1}
+          value={value.minRaise}
+          onChange={(event) => update({ minRaise: Math.max(1, Number(event.target.value) || 1) })}
+        />
+      </label>
+      <label className="panel__row" htmlFor="maxBet">
+        <span className="stat-row__name">Max bet (all-in)</span>
+        <div className="spacer" />
+        <input
+          id="maxBet"
+          className="text-input"
+          style={{ maxWidth: 120 }}
+          type="number"
+          inputMode="numeric"
+          min={1}
+          value={value.maxBet}
+          onChange={(event) => update({ maxBet: Math.max(1, Number(event.target.value) || 1) })}
+        />
+      </label>
+      <label className="panel__row" htmlFor="currency">
+        <span className="stat-row__name">Chip label (optional)</span>
+        <div className="spacer" />
+        <input
+          id="currency"
+          className="text-input"
+          style={{ maxWidth: 120 }}
+          value={value.currencyLabel ?? ""}
+          placeholder="chips"
+          onChange={(event) => update({ currencyLabel: event.target.value })}
+        />
+      </label>
+      <label className="panel__row" htmlFor="simpleMode">
+        <span className="stat-row__name">Simple mode</span>
+        <div className="spacer" />
+        <input
+          id="simpleMode"
+          type="checkbox"
+          checked={value.simpleMode ?? false}
+          onChange={(event) => update({ simpleMode: event.target.checked })}
+        />
+      </label>
+      <p className="panel__note">
+        New matches record only what each loser paid and what each winner won, with no betting
+        rounds.
+      </p>
+    </Panel>
   );
 }

@@ -16,7 +16,7 @@ export interface Appearance {
 
 const THEME_COLORS: Record<Theme, string> = {
   light: "#fffbfe",
-  dark: "#1c1b1f",
+  dark: "#141318",
   oled: "#000000",
 };
 

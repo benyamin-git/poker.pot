@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 import { IconBack, IconClose } from "./icons";
 import { useFocusTrap } from "./useFocusTrap";
 
-type ButtonVariant = "primary" | "tonal" | "ghost" | "danger";
+type ButtonVariant = "primary" | "tonal" | "ghost" | "danger" | "danger-ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -117,7 +117,7 @@ export function Card({
   className,
 }: {
   children: ReactNode;
-  layer?: 1 | 3;
+  layer?: 1 | 2 | 3 | 4 | 5;
   tappable?: boolean;
   onClick?: () => void;
   className?: string;
@@ -137,6 +137,30 @@ export function Card({
     <div className={classes} data-layer={dataLayer}>
       {children}
     </div>
+  );
+}
+
+export function Panel({
+  label,
+  action,
+  children,
+  className,
+}: {
+  label: string;
+  action?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  const classes = ["panel-group", className ?? ""].filter(Boolean).join(" ");
+  return (
+    <section className={classes}>
+      <div className={action ? "panel-group__head panel-group__head--action" : "panel-group__head"}>
+        <h2 className="label">{label}</h2>
+        <div className="spacer" />
+        {action}
+      </div>
+      <div className="panel">{children}</div>
+    </section>
   );
 }
 
@@ -191,8 +215,9 @@ export function Sheet({
   return (
     <div className={full ? "sheet sheet--full" : "sheet"}>
       <dialog ref={panelRef} open className="sheet__panel" aria-modal="true" aria-label={title}>
+        {full ? null : <span className="sheet__handle" aria-hidden="true" />}
         <header className="sheet__header">
-          <h2 className="title-lg">{title}</h2>
+          <h2 className="title">{title}</h2>
           <IconButton label="Close" onClick={onClose}>
             <IconClose />
           </IconButton>

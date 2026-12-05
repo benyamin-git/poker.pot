@@ -2,7 +2,14 @@
   "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "organizeImports": { "enabled": true },
   "files": {
-    "ignore": ["dist", "node_modules", "coverage"]
+    "ignore": [
+      "dist",
+      "node_modules",
+      "coverage",
+      "src-tauri/target",
+      "src-tauri/gen",
+      "src/client/styles/tokens.css"
+    ]
   },
   "formatter": {
     "enabled": true,

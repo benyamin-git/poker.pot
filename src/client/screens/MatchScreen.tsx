@@ -21,6 +21,7 @@ import {
   Card,
   Center,
   IconButton,
+  Panel,
   Pill,
   Screen,
   Sheet,
@@ -160,7 +161,9 @@ export function MatchScreen() {
           action={<Pill status="active">simple</Pill>}
         />
         <div className="screen__body">
-          <p className="muted">Record only the final result. This match has no betting rounds.</p>
+          <p className="muted prose">
+            Record only the final result. This match has no betting rounds.
+          </p>
           <SimpleResultEntry
             participants={match.participants}
             currency={currency}
@@ -251,7 +254,7 @@ export function MatchScreen() {
             action={<Pill status="ended">finished</Pill>}
           />
           <div className="screen__body">
-            <Card>
+            <Card className="feature">
               <span className="label">{match.mode === "simple" ? "Winnings" : "Pot"}</span>
               <p className="display amount">
                 {derived.pot}
@@ -261,9 +264,8 @@ export function MatchScreen() {
                 Won by {match.winners.map((id) => playerName(id, session, config)).join(", ")}
               </p>
             </Card>
-            <Card>
-              <span className="label">Result</span>
-              <div className="stack">
+            <Panel label="Result">
+              <div className="panel__rows">
                 {match.participants.map((player) => (
                   <StatRow
                     key={player.id}
@@ -276,7 +278,7 @@ export function MatchScreen() {
                   />
                 ))}
               </div>
-            </Card>
+            </Panel>
             {match.mode === "simple" ? (
               <Button
                 variant="tonal"
@@ -288,7 +290,7 @@ export function MatchScreen() {
               </Button>
             ) : (
               <>
-                <span className="label">Rounds</span>
+                <h2 className="label">Rounds</h2>
                 <RoundsHistory
                   derived={derived}
                   currency={currency}
@@ -346,7 +348,7 @@ export function MatchScreen() {
             </>
           }
         />
-        <Card>
+        <Card className="feature">
           <div className="row">
             <span className="label">Pot</span>
             <div className="spacer" />

@@ -52,7 +52,7 @@ export function SessionsScreen() {
     <>
       <Screen>
         <TopBar title="poker.pot" />
-        <div className="screen__body">
+        <div className="screen__body screen__body--feed">
           {error ? <p className="negative">{error}</p> : null}
           {loading && sessions.length === 0 ? (
             <Center>
@@ -62,7 +62,7 @@ export function SessionsScreen() {
           {!loading && sessions.length === 0 ? (
             <Center>
               <p className="title">No sessions yet</p>
-              <p className="muted">Start one and pass the phone around.</p>
+              <p className="muted prose">Start one and pass the phone around.</p>
             </Center>
           ) : null}
           {sessions.map((session) => (

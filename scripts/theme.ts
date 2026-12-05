@@ -21,10 +21,15 @@ export const ROLES = [
   "on-surface",
   "on-surface-variant",
   "outline",
-  "surface-1",
-  "surface-2",
-  "surface-3",
-  "surface-4",
+  "outline-variant",
+  "outline-soft",
+  "surface-container-lowest",
+  "surface-container-low",
+  "surface-container",
+  "surface-container-high",
+  "surface-container-highest",
+  "primary-surface",
+  "primary-line",
   "profit",
   "loss",
   "warning",
@@ -49,14 +54,7 @@ type SecondaryRoles =
 
 type TertiaryRoles = "tertiary" | "on-tertiary" | "tertiary-container" | "on-tertiary-container";
 
-type NeutralRoles =
-  | "background"
-  | "on-surface"
-  | "outline"
-  | "surface-1"
-  | "surface-2"
-  | "surface-3"
-  | "surface-4";
+type FeatureRoles = "primary-surface" | "primary-line";
 
 interface Seed {
   hue: number;
@@ -76,8 +74,9 @@ interface NeutralSet {
   background: string;
   onSurface: string;
   outline: string;
-  containerStart: string;
-  containerEnd: string;
+  outlineVariant: string;
+  outlineSoft: string;
+  surfaces: readonly [string, string, string, string, string];
 }
 
 const NEUTRALS: Record<Theme, NeutralSet> = {
@@ -85,32 +84,27 @@ const NEUTRALS: Record<Theme, NeutralSet> = {
     background: "#fffbfe",
     onSurface: "#1c1b1f",
     outline: "#79747e",
-    containerStart: "#ffffff",
-    containerEnd: "#e6e0e9",
+    outlineVariant: "#cac4d0",
+    outlineSoft: "#ece6ea",
+    surfaces: ["#ffffff", "#f8f4f6", "#f2ecef", "#ece5e9", "#e6e0e9"],
   },
   dark: {
-    background: "#1c1b1f",
+    background: "#141318",
     onSurface: "#e6e1e5",
     outline: "#938f99",
-    containerStart: "#0f0d13",
-    containerEnd: "#36343b",
+    outlineVariant: "#35333b",
+    outlineSoft: "#242229",
+    surfaces: ["#17161b", "#1a191e", "#1d1c21", "#211f25", "#242228"],
   },
   oled: {
     background: "#000000",
     onSurface: "#e8e6ea",
     outline: "#6f6a74",
-    containerStart: "#000000",
-    containerEnd: "#1f1f23",
+    outlineVariant: "#232328",
+    outlineSoft: "#17171a",
+    surfaces: ["#060608", "#0a0a0b", "#0e0e10", "#121214", "#161618"],
   },
 };
-
-const OLED_LADDER: [string, string, string, string, string] = [
-  "#000000",
-  "#0a0a0b",
-  "#101012",
-  "#17171a",
-  "#1f1f23",
-];
 
 const STATUS: Record<Theme, Record<"profit" | "loss" | "warning", string>> = {
   light: { profit: "#146c2e", loss: "#b3261e", warning: "#7a5900" },
@@ -131,17 +125,39 @@ const SHARED_VARIABLES: Record<string, string> = {
   "--space-5": "24px",
   "--space-6": "32px",
   "--font-sans":
-    'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    '"JetBrains Mono", "Vazirmatn", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  "--font-fa": '"Vazirmatn", "JetBrains Mono", Tahoma, sans-serif',
   "--text-xs": "12px",
   "--text-sm": "14px",
   "--text-base": "16px",
   "--text-lg": "20px",
   "--text-xl": "24px",
   "--text-2xl": "32px",
+  "--text-xs-line": "16px",
+  "--text-sm-line": "20px",
+  "--text-base-line": "24px",
+  "--text-lg-line": "26px",
+  "--text-xl-line": "30px",
+  "--text-2xl-line": "38px",
+  "--tracking-label": "0.14em",
+  "--tracking-title": "-0.01em",
+  "--tracking-heading": "-0.02em",
   "--control-h": "48px",
   "--control-h-compact": "40px",
-  "--topbar-h": "64px",
-  "--tabbar-h": "64px",
+  "--icon-btn": "40px",
+  "--topbar-h": "48px",
+  "--topbar-h-desktop": "64px",
+  "--tabbar-h": "48px",
+  "--gutter": "16px",
+  "--gutter-desktop": "24px",
+  "--app-max": "480px",
+  "--app-max-desktop": "560px",
+  "--app-half": "240px",
+  "--app-half-desktop": "280px",
+  "--row-h": "56px",
+  "--row-h-2": "64px",
+  "--table-row-h": "36px",
+  "--scrim": "rgb(0 0 0 / 0.55)",
 };
 
 interface Oklch {
@@ -228,22 +244,6 @@ export function contrastRatio(a: string, b: string): number {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
-function rehue(hex: string, hue: number): string {
-  const { l, c } = hexToOklch(hex);
-  return oklchToHex(l, c, hue);
-}
-
-function containerLadder(theme: Theme, hue: number): [string, string, string, string, string] {
-  if (theme === "oled") {
-    return [...OLED_LADDER];
-  }
-  const start = hexToOklch(NEUTRALS[theme].containerStart);
-  const end = hexToOklch(NEUTRALS[theme].containerEnd);
-  const at = (t: number): string =>
-    oklchToHex(start.l + (end.l - start.l) * t, start.c + (end.c - start.c) * t, hue);
-  return [at(0), at(0.25), at(0.5), at(0.75), at(1)];
-}
-
 function primaryFamily(theme: Theme, seed: Seed): Record<PrimaryRoles, string> {
   if (theme === "light") {
     return {
@@ -302,16 +302,32 @@ function tertiaryFamily(theme: Theme, seed: Seed): Record<TertiaryRoles, string>
   };
 }
 
-function neutralRoles(theme: Theme, hue: number): Record<NeutralRoles, string> {
-  const ladder = containerLadder(theme, hue);
+function maxInGamutChroma(l: number, hue: number): number {
+  let low = 0;
+  let high = 0.4;
+  for (let index = 0; index < 30; index += 1) {
+    const chroma = (low + high) / 2;
+    const rgb = oklchToLinearSrgb(l, chroma, hue);
+    if (rgb.every((channel) => channel >= 0 && channel <= 1)) {
+      low = chroma;
+    } else {
+      high = chroma;
+    }
+  }
+  return low;
+}
+
+function featureFamily(theme: Theme, seed: Seed): Record<FeatureRoles, string> {
+  const levels: Record<Theme, { surface: number; line: number }> = {
+    light: { surface: 0.965, line: 0.82 },
+    dark: { surface: 0.23, line: 0.36 },
+    oled: { surface: 0.172, line: 0.335 },
+  };
+  const { surface, line } = levels[theme];
+  const surfaceChroma = Math.min(seed.chroma * 0.1, maxInGamutChroma(surface, seed.hue) * 0.999);
   return {
-    background: rehue(NEUTRALS[theme].background, hue),
-    "on-surface": rehue(NEUTRALS[theme].onSurface, hue),
-    outline: rehue(NEUTRALS[theme].outline, hue),
-    "surface-1": ladder[1],
-    "surface-2": ladder[2],
-    "surface-3": ladder[3],
-    "surface-4": ladder[4],
+    "primary-surface": oklchToHex(surface, surfaceChroma, seed.hue),
+    "primary-line": oklchToHex(line, seed.chroma * 0.23, seed.hue),
   };
 }
 
@@ -323,44 +339,43 @@ function minimumContrast(hex: string, references: readonly string[]): number {
   return minimum;
 }
 
-function accessibleOnSurfaceVariant(
-  theme: Theme,
-  accent: Accent,
-  references: readonly string[],
-): string {
-  const outline = hexToOklch(NEUTRALS[theme].outline);
+function accessibleOnSurfaceVariant(theme: Theme, neutrals: NeutralSet): string {
+  const outline = hexToOklch(neutrals.outline);
+  const references = [neutrals.background, ...neutrals.surfaces];
   const step = theme === "light" ? -0.005 : 0.005;
   for (let index = 0; index < 200; index += 1) {
     const lightness = outline.l + step * index;
     if (lightness < 0 || lightness > 1) {
       break;
     }
-    const candidate = oklchToHex(lightness, outline.c, SEEDS[accent].hue);
+    const candidate = oklchToHex(lightness, outline.c, outline.h);
     if (minimumContrast(candidate, references) >= 4.5) {
       return candidate;
     }
   }
-  throw new Error(`no accessible on-surface-variant for ${theme}/${accent}`);
+  throw new Error(`no accessible on-surface-variant for ${theme}`);
 }
 
 export function buildPalette(theme: Theme, accent: Accent): Palette {
   const seed = SEEDS[accent];
-  const withoutVariant: Omit<Palette, "on-surface-variant"> = {
+  const neutrals = NEUTRALS[theme];
+  return {
     ...primaryFamily(theme, seed),
     ...secondaryFamily(theme, seed),
     ...tertiaryFamily(theme, seed),
-    ...neutralRoles(theme, seed.hue),
+    background: neutrals.background,
+    "on-surface": neutrals.onSurface,
+    "on-surface-variant": accessibleOnSurfaceVariant(theme, neutrals),
+    outline: neutrals.outline,
+    "outline-variant": neutrals.outlineVariant,
+    "outline-soft": neutrals.outlineSoft,
+    "surface-container-lowest": neutrals.surfaces[0],
+    "surface-container-low": neutrals.surfaces[1],
+    "surface-container": neutrals.surfaces[2],
+    "surface-container-high": neutrals.surfaces[3],
+    "surface-container-highest": neutrals.surfaces[4],
+    ...featureFamily(theme, seed),
     ...STATUS[theme],
-  };
-  return {
-    ...withoutVariant,
-    "on-surface-variant": accessibleOnSurfaceVariant(theme, accent, [
-      withoutVariant.background,
-      withoutVariant["surface-1"],
-      withoutVariant["surface-2"],
-      withoutVariant["surface-3"],
-      withoutVariant["surface-4"],
-    ]),
   };
 }
 

@@ -37,7 +37,7 @@ export function StartMatchSheet({
 
   return (
     <Sheet title="Who is in this match?" onClose={onClose}>
-      <p className="muted">
+      <p className="muted prose">
         Defaults to the session roster. Add or remove anyone from the config — this only affects
         this match.
       </p>
